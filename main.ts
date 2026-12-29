@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 for (const file of readdirSync('/input')) {
-    const text = readFileSync('/input/' + file, 'utf8');
-    writeFileSync('/output/' + file.slice(0, -2) + 'out', (text.endsWith('\n') ? text : text + '\n').replace(/([^\n])([^\n])/gu, '$2$1'));
+    writeFileSync('/output/' + file.slice(0, -2) + 'out', (readFileSync('/input/' + file) + '\n').replace(/([^\n])([^\n])/gu, '$2$1').replace(/\n\n$/, '\n'));
 }
